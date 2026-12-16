@@ -1,6 +1,6 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.15-SNAPSHOT'
-    id 'io.github.ladysnake.chenille' version '0.18.0'
+    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
+    id 'io.github.ladysnake.chenille' version '0.22.1'
 }
 
 version = project.mod_version
@@ -20,6 +20,10 @@ chenille {
 
     license = project.license_header
     javaVersion = 25
+}
+
+loom.runs.named("gametest") {
+    property("fabric-api.gametest")
 }
 
 repositories {
