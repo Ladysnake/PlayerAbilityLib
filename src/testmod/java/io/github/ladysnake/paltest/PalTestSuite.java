@@ -50,6 +50,17 @@ public final class PalTestSuite {
         ctx.succeed();
     }
 
+    @GameTest()
+    public void abilitiesSurviveEndExitRespawn(GameTestHelper ctx) {
+        ServerPlayer oldPlayer = createMockPlayer(ctx);
+        Pal.grantAbility(oldPlayer, VanillaAbilities.LIMIT_WORLD_MODIFICATIONS, TEST_SOURCE);
+        ServerPlayer newPlayer = createMockPlayer(ctx);
+        newPlayer.restoreFrom(oldPlayer, true);
+        assertTrue(TEST_SOURCE.grants(newPlayer, VanillaAbilities.LIMIT_WORLD_MODIFICATIONS), "Ability was not copied on End exit respawn");
+        assertTrue(!newPlayer.getAbilities().mayBuild, "Copied ability was not applied on End exit respawn");
+        ctx.succeed();
+    }
+
     private static void assertTrue(boolean b, String message) {
         if (!b) throw new GameTestAssertException(Component.literal(message), 0);
     }
